@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:VisualElement name="panel-config-raiz" class="panel">
+        <ui:VisualElement class="panel-topbar">
+            <ui:Button name="btn-volver-config" text="‹" class="boton-tactil boton-claro" />
+            <ui:VisualElement class="panel-titulo-bloque">
+                <ui:Label text="Menú del Día" class="panel-titulo" />
+                <ui:Label name="config-fecha" text="Configuración de hoy" class="panel-subtitulo" />
+            </ui:VisualElement>
+            <ui:VisualElement class="panel-acciones">
+                <ui:Label text="Activa lo disponible" class="mesas-resumen" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:ScrollView name="config-scroll" class="panel-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement class="panel-contenido">
+                <ui:VisualElement class="config-precios">
+                    <ui:VisualElement class="config-precio-chip">
+                        <ui:Label text="ENTRADA BASE" class="config-precio-label" />
+                        <ui:Label name="config-precio-base" text="S/. 10.00" class="config-precio-valor" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="config-precio-chip config-precio-chip-destacado">
+                        <ui:Label text="ENTRADA CEVICHE" class="config-precio-label" />
+                        <ui:Label name="config-precio-especial" text="S/. 12.00" class="config-precio-valor" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="config-precio-chip">
+                        <ui:Label text="REFRESCO" class="config-precio-label" />
+                        <ui:Label text="Incluido" class="config-precio-valor" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="config-seccion">
+                    <ui:Label text="ENTRADAS" class="config-seccion-titulo" />
+                    <ui:Toggle name="toggle-entrada-chupe-pescado" label="Chupe de pescado" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-entrada-ensalada-palta" label="Ensalada de Palta" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-entrada-crema" label="Crema" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-entrada-ceviche" label="Ceviche (Entrada) · S/ 12" value="true" class="toggle-menu" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="config-seccion">
+                    <ui:Label text="SEGUNDOS · LENTEJAS" class="config-seccion-titulo" />
+                    <ui:Toggle name="toggle-lentejas-chicharron-pollo" label="Lentejas c/ Chicharrón d/ Pollo" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-lentejas-chicharron-pescado" label="Lentejas c/ Chicharrón d/ Pescado" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-lentejas-pollo-olla" label="Lentejas c/ Pollo a la olla" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-lentejas-pechuga-plancha" label="Lentejas c/ Pechuga a la plancha" value="true" class="toggle-menu" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="config-seccion">
+                    <ui:Label text="SEGUNDOS · VARIADOS" class="config-seccion-titulo" />
+                    <ui:Toggle name="toggle-tallarin-pollo-crema" label="Tallarín c/ pollo + crema" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-tallarin-cau-cau" label="Tallarín c/ Cau Cau" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-pollo-olla-papas" label="Pollo a la olla c/ papas" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-cau-cau-arroz" label="Cau Cau c/ Arroz" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-chicharron-pescado-yucas" label="Chicharrón de pescado c/ yucas" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-chicharron-pollo-papas" label="Chicharrón de pollo c/ papas s." value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-estofado-pollo" label="Estofado de Pollo" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-estofado-pavita" label="Estofado de Pavita" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-pollo-frito-papas" label="Pollo Frito c/ Papas Doradas" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-churrasco-papas" label="Churrasco c/ Papas Sancochadas" value="true" class="toggle-menu" />
+                    <ui:Toggle name="toggle-pechuga-plancha-papas" label="Pechuga a la plancha c/ papas s." value="true" class="toggle-menu" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="config-especial">
+                    <ui:Label text="ESPECIAL DEL DÍA" class="config-seccion-titulo" />
+                    <ui:Label text="Agrega un segundo fuera de la carta fija. Se suma al menú de hoy al instante." class="texto-subtitulo" />
+                    <ui:VisualElement class="config-especial-fila">
+                        <ui:TextField name="input-especial-dia" label="Nombre del especial" class="campo-texto" />
+                        <ui:Button name="btn-agregar-especial" text="Agregar" class="boton-tactil boton-turquesa" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="config-especiales-lista" class="config-especiales-lista" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+
+        <ui:VisualElement class="config-footer">
+            <ui:Button name="btn-guardar-menu" text="Guardar Menú del Día" class="boton-tactil boton-azul" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

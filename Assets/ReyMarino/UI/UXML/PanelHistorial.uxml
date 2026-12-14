@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:VisualElement name="panel-historial-raiz" class="panel">
+        <ui:VisualElement class="panel-topbar">
+            <ui:Button name="btn-volver-caja" text="‹" class="boton-tactil boton-claro" />
+            <ui:VisualElement class="panel-titulo-bloque">
+                <ui:Label text="Caja e Historial" class="panel-titulo" />
+                <ui:Label name="historial-fecha" text="Turno de hoy" class="panel-subtitulo" />
+            </ui:VisualElement>
+            <ui:VisualElement class="panel-acciones">
+                <ui:Label name="historial-tickets-total" text="0 tickets" class="mesas-resumen" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:ScrollView name="historial-scroll" class="panel-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement class="kpi-grid">
+                <ui:VisualElement class="kpi-card kpi-card-total">
+                    <ui:Label text="TOTAL VENDIDO HOY" class="kpi-label" />
+                    <ui:Label name="kpi-total" text="S/. 0.00" class="kpi-valor" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="kpi-card">
+                    <ui:Label text="EFECTIVO" class="kpi-label" />
+                    <ui:Label name="kpi-efectivo" text="S/. 0.00" class="kpi-valor" />
+                </ui:VisualElement>
+                <ui:VisualElement class="kpi-card">
+                    <ui:Label text="YAPE" class="kpi-label" />
+                    <ui:Label name="kpi-yape" text="S/. 0.00" class="kpi-valor" />
+                </ui:VisualElement>
+                <ui:VisualElement class="kpi-card">
+                    <ui:Label text="PLIN" class="kpi-label" />
+                    <ui:Label name="kpi-plin" text="S/. 0.00" class="kpi-valor" />
+                </ui:VisualElement>
+                <ui:VisualElement class="kpi-card">
+                    <ui:Label text="TARJETA" class="kpi-label" />
+                    <ui:Label name="kpi-tarjeta" text="S/. 0.00" class="kpi-valor" />
+                </ui:VisualElement>
+                <ui:VisualElement class="kpi-card">
+                    <ui:Label text="MENÚS DEL DÍA" class="kpi-label" />
+                    <ui:Label name="kpi-menus" text="0" class="kpi-valor kpi-valor-verde" />
+                </ui:VisualElement>
+                <ui:VisualElement class="kpi-card">
+                    <ui:Label text="PLATOS VENDIDOS" class="kpi-label" />
+                    <ui:Label name="kpi-platos" text="0" class="kpi-valor" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="panel-contenido">
+                <ui:Label text="TICKETS DEL TURNO" class="config-seccion-titulo" />
+                <ui:VisualElement class="historial-cabecera">
+                    <ui:Label text="TICKET" class="historial-col-ticket" />
+                    <ui:Label text="DESTINO" class="historial-col-destino" />
+                    <ui:Label text="PAGO" class="historial-col-pago" />
+                    <ui:Label text="TOTAL" class="historial-col-total" />
+                </ui:VisualElement>
+                <ui:VisualElement name="historial-tickets">
+                    <ui:Label name="historial-vacio" text="Todavía no hay ventas cerradas en este turno." class="historial-vacio" />
+                </ui:VisualElement>
+                <ui:Label name="historial-ruta-export" text="" class="etiqueta-mini" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+
+        <ui:VisualElement class="caja-footer">
+            <ui:Button name="btn-exportar-csv" text="Exportar CSV" class="boton-tactil boton-claro" />
+            <ui:Button name="btn-cerrar-turno" text="Cerrar Turno" class="boton-tactil boton-coral" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

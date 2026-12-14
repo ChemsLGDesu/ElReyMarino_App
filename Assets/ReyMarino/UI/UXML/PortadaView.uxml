@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:VisualElement name="portada-root" class="portada-root">
+        <ui:VisualElement name="portada-hero" class="portada-hero">
+            <ui:VisualElement class="portada-adorno portada-adorno-1" picking-mode="Ignore" />
+            <ui:VisualElement class="portada-adorno portada-adorno-2" picking-mode="Ignore" />
+            <ui:VisualElement class="portada-adorno portada-adorno-3" picking-mode="Ignore" />
+
+            <ui:Label text="CEVICHERÍA · COCINA MARINA" class="portada-kicker" />
+            <ui:Label text="El Rey" class="portada-titulo-chico" />
+            <ui:Label text="Marino" class="portada-titulo-grande" />
+            <ui:VisualElement class="portada-filete" picking-mode="Ignore" />
+            <ui:Label text="RESTAURANTE &amp; CEVICHERÍA" class="portada-subtitulo" />
+
+            <ui:VisualElement class="portada-cinta">
+                <ui:Label name="portada-direccion" text="Las Praderas de Pariachi 3era Etapa" class="portada-cinta-ubicacion" />
+                <ui:Label name="portada-telefono" text="Tel: 999 014 300" class="portada-cinta-telefono" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="portada-olas" picking-mode="Ignore">
+                <ui:VisualElement class="portada-ola portada-ola-1" picking-mode="Ignore" />
+                <ui:VisualElement class="portada-ola portada-ola-2" picking-mode="Ignore" />
+                <ui:VisualElement class="portada-ola portada-ola-3" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="portada-cuerpo">
+            <ui:Label text="Bienvenido" class="portada-bienvenida" />
+            <ui:Label text="Elige cómo empezar el turno de hoy" class="portada-indicacion" />
+
+            <ui:VisualElement class="portada-espaciador" picking-mode="Ignore" />
+
+            <ui:VisualElement name="btn-atender-mesas" class="portada-accion portada-accion-primaria" focusable="true">
+                <ui:Label text="01" class="portada-accion-numero" picking-mode="Ignore" />
+                <ui:VisualElement class="portada-accion-texto" picking-mode="Ignore">
+                    <ui:Label text="Atender Mesas" class="portada-accion-titulo" />
+                    <ui:Label text="Salón, carretas y pedidos para llevar" class="portada-accion-sub" />
+                </ui:VisualElement>
+                <ui:Label text="›" class="portada-accion-flecha" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="btn-ver-carta" class="portada-accion portada-accion-secundaria" focusable="true">
+                <ui:Label text="02" class="portada-accion-numero" picking-mode="Ignore" />
+                <ui:VisualElement class="portada-accion-texto" picking-mode="Ignore">
+                    <ui:Label text="Ver Carta Digital" class="portada-accion-titulo" />
+                    <ui:Label text="Carta marina, combos y refrescos" class="portada-accion-sub" />
+                </ui:VisualElement>
+                <ui:Label text="›" class="portada-accion-flecha" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="btn-configurar-menu" class="portada-accion portada-accion-coral" focusable="true">
+                <ui:Label text="03" class="portada-accion-numero" picking-mode="Ignore" />
+                <ui:VisualElement class="portada-accion-texto" picking-mode="Ignore">
+                    <ui:Label text="Configurar Menú del Día" class="portada-accion-titulo" />
+                    <ui:Label text="Activa entradas y segundos para hoy" class="portada-accion-sub" />
+                </ui:VisualElement>
+                <ui:Label text="›" class="portada-accion-flecha" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="portada-promo">
+                <ui:Label text="MENÚ DEL DÍA" class="portada-promo-kicker" />
+                <ui:Label text="S/ 10.00 base" class="portada-promo-precio" />
+                <ui:Label text="S/ 12.00 con ceviche" class="portada-promo-precio-coral" />
+                <ui:Label text="Incluye refresco" class="portada-promo-sub" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="portada-espaciador" picking-mode="Ignore" />
+
+            <ui:VisualElement class="portada-pie">
+                <ui:VisualElement class="portada-offline">
+                    <ui:VisualElement class="portada-offline-punto" picking-mode="Ignore" />
+                    <ui:Label text="100% offline · Datos guardados en el dispositivo" class="portada-offline-texto" />
+                </ui:VisualElement>
+                <ui:Label text="v3.0" class="portada-version" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

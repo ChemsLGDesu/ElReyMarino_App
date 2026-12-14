@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:VisualElement name="modal-cobro-raiz" class="modal-overlay">
+        <ui:VisualElement class="modal-sheet">
+            <ui:VisualElement class="modal-head">
+                <ui:VisualElement class="panel-titulo-bloque">
+                    <ui:Label text="Cobrar Orden" class="modal-titulo" />
+                    <ui:Label name="cobro-destino" text="Mesa 1 · 0 platos" class="modal-subtitulo" />
+                </ui:VisualElement>
+                <ui:Button name="btn-cancelar-cobro" text="✕" class="modal-cerrar" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="cobro-total-bloque">
+                <ui:Label text="TOTAL A COBRAR" class="cobro-total-label" />
+                <ui:Label name="cobro-total" text="S/. 0.00" class="cobro-total" />
+            </ui:VisualElement>
+
+            <ui:Label text="MÉTODO DE PAGO" class="cobro-panel-titulo" />
+            <ui:VisualElement class="metodos-pago">
+                <ui:Button name="btn-pago-efectivo" text="Efectivo" class="metodo-pago metodo-pago-activo" />
+                <ui:Button name="btn-pago-yape" text="Yape" class="metodo-pago" />
+                <ui:Button name="btn-pago-plin" text="Plin" class="metodo-pago" />
+                <ui:Button name="btn-pago-tarjeta" text="Tarjeta" class="metodo-pago" />
+            </ui:VisualElement>
+
+            <ui:ScrollView name="cobro-scroll" class="modal-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                <ui:VisualElement name="cobro-panel-efectivo" class="cobro-panel">
+                    <ui:Label text="MONTO RECIBIDO" class="cobro-panel-titulo" />
+                    <ui:VisualElement class="montos-rapidos">
+                        <ui:Button name="btn-monto-exacto" text="Monto exacto" class="monto-rapido" />
+                        <ui:Button name="btn-monto-20" text="S/. 20" class="monto-rapido" />
+                        <ui:Button name="btn-monto-50" text="S/. 50" class="monto-rapido" />
+                        <ui:Button name="btn-monto-100" text="S/. 100" class="monto-rapido" />
+                    </ui:VisualElement>
+
+                    <ui:TextField name="input-efectivo-recibido" label="Otro monto recibido" class="campo-texto" />
+
+                    <ui:VisualElement class="cobro-resultado">
+                        <ui:Label text="Recibido" class="cobro-resultado-label" />
+                        <ui:Label name="cobro-recibido" text="S/. 0.00" class="cobro-resultado-valor" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="cobro-resultado">
+                        <ui:Label text="Vuelto" class="cobro-resultado-label" />
+                        <ui:Label name="cobro-vuelto" text="S/. 0.00" class="cobro-resultado-valor cobro-vuelto" />
+                    </ui:VisualElement>
+                    <ui:Label name="cobro-aviso" text="El monto recibido es menor al total." class="cobro-aviso is-hidden" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="cobro-panel-digital" class="cobro-panel is-hidden">
+                    <ui:VisualElement class="cobro-digital">
+                        <ui:Label name="cobro-digital-texto" text="Pago con Yape. Confirma la transferencia en el celular del cliente." class="cobro-digital-texto" />
+                    </ui:VisualElement>
+                    <ui:TextField name="input-referencia-digital" label="N° de operación / referencia (opcional)" class="campo-texto" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+
+            <ui:VisualElement class="modal-footer">
+                <ui:Button name="btn-confirmar-cobro" text="Confirmar Cobro" class="boton-tactil boton-verde" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

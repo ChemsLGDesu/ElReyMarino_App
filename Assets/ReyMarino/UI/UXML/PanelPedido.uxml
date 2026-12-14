@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:VisualElement name="panel-pedido-raiz" class="panel">
+        <ui:VisualElement class="panel-topbar">
+            <ui:Button name="btn-volver-mesas" text="‹" class="boton-tactil boton-claro" />
+            <ui:VisualElement class="panel-titulo-bloque">
+                <ui:Label name="pedido-destino" text="Mesa 1" class="pedido-destino" />
+                <ui:Label name="pedido-meta" text="Toma de pedido · 0 platos" class="pedido-meta" />
+            </ui:VisualElement>
+            <ui:VisualElement class="panel-acciones">
+                <ui:Button name="btn-pedir-desde-carta" text="Pedir en Mesa" class="boton-tactil boton-verde is-hidden" />
+                <ui:Button name="btn-menu-rapido" text="MENÚ S/ 10" class="boton-tactil boton-coral" />
+                <ui:Button name="btn-mover-mesa" text="Mover" class="boton-tactil boton-claro" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:ScrollView name="categorias-scroll" class="categorias-scroll" mode="Horizontal" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement class="categorias-contenedor">
+                <ui:Button name="cat-ceviches" text="Ceviches" class="categoria-tab categoria-tab-activa" />
+                <ui:Button name="cat-combinados" text="Combinados" class="categoria-tab" />
+                <ui:Button name="cat-chilcano" text="Chilcano" class="categoria-tab" />
+                <ui:Button name="cat-ceviche-chilcano" text="Ceviche + Chilcano" class="categoria-tab" />
+                <ui:Button name="cat-duos-chilcano" text="Dúos + Chilcano" class="categoria-tab" />
+                <ui:Button name="cat-chicharron" text="Chicharrón" class="categoria-tab" />
+                <ui:Button name="cat-chaufa" text="Chaufa y Jalea" class="categoria-tab" />
+                <ui:Button name="cat-pescados" text="Pescados" class="categoria-tab" />
+                <ui:Button name="cat-refrescos" text="Refrescos" class="categoria-tab" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+
+        <ui:VisualElement class="pedido-cuerpo">
+            <ui:ScrollView name="platos-scroll" class="platos-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                <ui:VisualElement name="platos-grid" class="platos-grid">
+                    <ui:VisualElement name="plato-demo-1" class="plato-card" focusable="true">
+                        <ui:Label text="Ceviche de pota + chicharrón" class="plato-nombre" />
+                        <ui:Label text="S/. 10.00" class="plato-precio" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="plato-demo-2" class="plato-card" focusable="true">
+                        <ui:Label text="Ceviche Mixto + chicharrón" class="plato-nombre" />
+                        <ui:Label text="S/. 15.00" class="plato-precio" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="plato-demo-3" class="plato-card" focusable="true">
+                        <ui:Label text="Ceviche de Pescado + chicharrón" class="plato-nombre" />
+                        <ui:Label text="S/. 17.00" class="plato-precio" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="plato-demo-4" class="plato-card" focusable="true">
+                        <ui:Label text="Ceviche de Conchas Negras + chicharrón" class="plato-nombre" />
+                        <ui:Label text="S/. 18.00" class="plato-precio" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pedido-ticket" class="pedido-ticket">
+            <ui:VisualElement class="ticket-head">
+                <ui:Label text="TICKET" class="ticket-titulo" />
+                <ui:Label name="ticket-destino" text="Mesa 1" class="ticket-contador" />
+                <ui:Label name="ticket-contador" text="0 platos" class="ticket-contador" />
+            </ui:VisualElement>
+
+            <ui:ScrollView name="chips-scroll" class="chips-scroll" mode="Horizontal" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                <ui:VisualElement class="chips-contenedor">
+                    <ui:Button name="chip-sin-aji" text="Sin ají" class="chip" />
+                    <ui:Button name="chip-poco-aji" text="Poco ají" class="chip" />
+                    <ui:Button name="chip-aji-aparte" text="Ají aparte" class="chip" />
+                    <ui:Button name="chip-sin-cebolla" text="Sin cebolla" class="chip" />
+                    <ui:Button name="chip-bien-cocido" text="Bien cocido" class="chip" />
+                    <ui:Button name="chip-para-llevar" text="Para llevar" class="chip" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+
+            <ui:ScrollView name="ticket-lineas-scroll" class="ticket-lineas-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                <ui:VisualElement class="chips-contenedor">
+                    <ui:Label name="ticket-vacio" text="Aún no hay platos. Toca un plato de la carta para agregarlo." class="ticket-vacio" />
+                </ui:VisualElement>
+                <ui:VisualElement name="ticket-lineas" />
+            </ui:ScrollView>
+
+            <ui:VisualElement class="ticket-total-row">
+                <ui:VisualElement>
+                    <ui:Label text="TOTAL" class="ticket-total-label" />
+                    <ui:Label name="ticket-platos" text="0 platos · 0 menús" class="ticket-contador" />
+                </ui:VisualElement>
+                <ui:Label name="ticket-total" text="S/. 0.00" class="ticket-total-valor" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="ticket-botones">
+                <ui:Button name="btn-guardar-pedido" text="Guardar" class="boton-tactil boton-azul" />
+                <ui:Button name="btn-cobrar-pedido" text="Cobrar" class="boton-tactil boton-verde" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:VisualElement name="panel-mesas-raiz" class="panel">
+        <ui:VisualElement class="panel-topbar">
+            <ui:VisualElement class="panel-titulo-bloque">
+                <ui:Label text="Salón / Mesas" class="panel-titulo" />
+                <ui:Label name="mesas-subtitulo" text="Mapa del local · Mesas 1 a 9 y Carretas 1 a 3" class="panel-subtitulo" />
+            </ui:VisualElement>
+            <ui:VisualElement class="panel-acciones">
+                <ui:Label name="mesas-resumen" text="0 ocupadas" class="mesas-resumen" />
+                <ui:Button name="btn-nueva-orden" text="+ NUEVA / PARA LLEVAR" class="boton-tactil boton-coral" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:ScrollView name="mesas-scroll" class="panel-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement class="panel-contenido">
+                <ui:VisualElement class="salon-plano">
+                    <ui:Label text="SALÓN PRINCIPAL" class="salon-etiqueta" />
+
+                    <ui:VisualElement class="mesas-grid">
+                        <ui:VisualElement name="destino-M1" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 1" class="mesa-nombre" />
+                                <ui:Label name="estado-M1" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M1" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M1" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M1" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-M2" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 2" class="mesa-nombre" />
+                                <ui:Label name="estado-M2" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M2" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M2" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M2" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-M3" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 3" class="mesa-nombre" />
+                                <ui:Label name="estado-M3" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M3" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M3" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M3" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-M4" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 4" class="mesa-nombre" />
+                                <ui:Label name="estado-M4" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M4" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M4" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M4" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-M5" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 5" class="mesa-nombre" />
+                                <ui:Label name="estado-M5" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M5" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M5" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M5" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-M6" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 6" class="mesa-nombre" />
+                                <ui:Label name="estado-M6" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M6" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M6" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M6" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-M7" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 7" class="mesa-nombre" />
+                                <ui:Label name="estado-M7" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M7" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M7" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M7" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-M8" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 8" class="mesa-nombre" />
+                                <ui:Label name="estado-M8" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M8" text="Mesa larga · Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M8" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M8" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-M9" class="mesa-card" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Mesa 9" class="mesa-nombre" />
+                                <ui:Label name="estado-M9" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-M9" text="Mesa larga · Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-M9" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-M9" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:Label text="CARRETAS" class="salon-etiqueta" />
+                    <ui:VisualElement class="mesas-grid">
+                        <ui:VisualElement name="destino-C1" class="mesa-card mesa-card--carreta mesa-card--destacada" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Carreta 1" class="mesa-nombre" />
+                                <ui:Label name="estado-C1" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-C1" text="Carreta principal · Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-C1" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-C1" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-C2" class="mesa-card mesa-card--carreta" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Carreta 2" class="mesa-nombre" />
+                                <ui:Label name="estado-C2" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-C2" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-C2" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-C2" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="destino-C3" class="mesa-card mesa-card--carreta" focusable="true">
+                            <ui:VisualElement class="mesa-card-head">
+                                <ui:Label text="Carreta 3" class="mesa-nombre" />
+                                <ui:Label name="estado-C3" text="LIBRE" class="mesa-estado" />
+                            </ui:VisualElement>
+                            <ui:Label name="detalle-C3" text="Toca para abrir" class="mesa-detalle" />
+                            <ui:VisualElement class="mesa-card-foot">
+                                <ui:Label name="minutos-C3" text="0 min" class="mesa-minutos" />
+                                <ui:Label name="subtotal-C3" text="S/. 0.00" class="mesa-subtotal" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="para-llevar-box">
+                    <ui:Label text="PARA LLEVAR / DELIVERY" class="salon-etiqueta" />
+                    <ui:VisualElement class="para-llevar-campos">
+                        <ui:TextField name="input-cliente-llevar" label="Cliente (opcional)" class="campo-texto" />
+                        <ui:TextField name="input-telefono-llevar" label="Teléfono (opcional)" class="campo-texto campo-texto-ultimo" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="destino-LL" class="mesa-card mesa-card--llevar mesa-card-ultima" focusable="true">
+                        <ui:VisualElement class="mesa-card-head">
+                            <ui:Label text="Para Llevar / Delivery" class="mesa-nombre" />
+                            <ui:Label name="estado-LL" text="LIBRE" class="mesa-estado" />
+                        </ui:VisualElement>
+                        <ui:Label name="detalle-LL" text="Escribe el nombre del cliente o toca para abrir" class="mesa-detalle" />
+                        <ui:VisualElement class="mesa-card-foot">
+                            <ui:Label name="minutos-LL" text="0 min" class="mesa-minutos" />
+                            <ui:Label name="subtotal-LL" text="S/. 0.00" class="mesa-subtotal" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

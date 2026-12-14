@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:VisualElement name="header-bar-raiz" class="header-bar">
+        <ui:VisualElement class="header-marca">
+            <ui:Label text="RM" class="header-logo" picking-mode="Ignore" />
+            <ui:VisualElement class="header-marca-texto" picking-mode="Ignore">
+                <ui:Label text="EL REY MARINO" class="header-marca-titulo" />
+                <ui:Label text="CEVICHERÍA" class="header-marca-sub" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="header-tabs">
+            <ui:Button name="tab-salon" text="Salón (0)" class="header-tab header-tab-activo" />
+            <ui:Button name="tab-menu-hoy" text="Menú Hoy" class="header-tab" />
+            <ui:Button name="tab-caja" text="Caja" class="header-tab" />
+        </ui:VisualElement>
+
+        <ui:Label name="header-reloj" text="--:--" class="header-reloj" />
+    </ui:VisualElement>
+</ui:UXML>

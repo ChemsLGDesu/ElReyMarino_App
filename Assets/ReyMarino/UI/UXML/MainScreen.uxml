@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:Template src="HeaderBar.uxml" name="HeaderBar" />
+    <ui:Template src="PanelMesas.uxml" name="PanelMesas" />
+    <ui:Template src="PanelPedido.uxml" name="PanelPedido" />
+    <ui:Template src="PanelConfigMenu.uxml" name="PanelConfigMenu" />
+    <ui:Template src="PanelHistorial.uxml" name="PanelHistorial" />
+    <ui:Template src="ModalMenuRapido.uxml" name="ModalMenuRapido" />
+    <ui:Template src="ModalCobro.uxml" name="ModalCobro" />
+    <ui:Template src="PortadaView.uxml" name="PortadaView" />
+
+    <ui:VisualElement name="main-screen" class="screen">
+        <ui:Instance template="HeaderBar" name="header-bar" class="header-host" />
+
+        <ui:VisualElement name="main-content" class="main-content">
+            <ui:Instance template="PanelMesas" name="panel-mesas" class="panel-host" />
+            <ui:Instance template="PanelPedido" name="panel-pedido" class="panel-host is-hidden" />
+            <ui:Instance template="PanelConfigMenu" name="panel-config-menu" class="panel-host is-hidden" />
+            <ui:Instance template="PanelHistorial" name="panel-historial" class="panel-host is-hidden" />
+        </ui:VisualElement>
+
+        <ui:Instance template="ModalMenuRapido" name="modal-menu-rapido" class="modal-host is-hidden" />
+        <ui:Instance template="ModalCobro" name="modal-cobro" class="modal-host is-hidden" />
+        <ui:Label name="toast" text="" class="toast is-hidden" />
+        <ui:Instance template="PortadaView" name="portada" class="portada-host" />
+    </ui:VisualElement>
+</ui:UXML>

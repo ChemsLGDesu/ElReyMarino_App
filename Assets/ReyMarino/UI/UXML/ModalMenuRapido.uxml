@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="../USS/EstilosReyMarino.uss" />
+    <ui:VisualElement name="modal-menu-rapido-raiz" class="modal-overlay">
+        <ui:VisualElement class="modal-sheet">
+            <ui:VisualElement class="modal-head">
+                <ui:VisualElement class="panel-titulo-bloque">
+                    <ui:Label text="Armar Menú del Día" class="modal-titulo" />
+                    <ui:Label name="menu-paso-indicador" text="Paso 1 de 2 · Elige la entrada" class="modal-subtitulo" />
+                </ui:VisualElement>
+                <ui:Button name="btn-cancelar-menu" text="✕" class="modal-cerrar" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="menu-precio-banner">
+                <ui:Label name="menu-precio" text="S/. 10.00" class="menu-precio-valor" />
+                <ui:Label name="menu-precio-detalle" text="Menú completo + refresco incluido" class="menu-precio-detalle" />
+            </ui:VisualElement>
+
+            <ui:ScrollView name="menu-pasos-scroll" class="modal-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                <ui:VisualElement name="menu-paso-1">
+                    <ui:Label text="PASO 1 · ENTRADA" class="modal-paso-titulo" />
+                    <ui:Button name="menu-entrada-chupe-pescado" text="Chupe de pescado" class="menu-opcion" />
+                    <ui:Button name="menu-entrada-ensalada-palta" text="Ensalada de Palta" class="menu-opcion" />
+                    <ui:Button name="menu-entrada-crema" text="Crema" class="menu-opcion" />
+                    <ui:Button name="menu-entrada-ceviche" text="Ceviche (Entrada) · S/ 12" class="menu-opcion menu-opcion-especial" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="menu-paso-2" class="is-hidden">
+                    <ui:Label text="PASO 2 · SEGUNDO" class="modal-paso-titulo" />
+                    <ui:Button name="menu-segundo-lentejas-chicharron-pollo" text="Lentejas c/ Chicharrón d/ Pollo" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-lentejas-chicharron-pescado" text="Lentejas c/ Chicharrón d/ Pescado" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-lentejas-pollo-olla" text="Lentejas c/ Pollo a la olla" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-lentejas-pechuga-plancha" text="Lentejas c/ Pechuga a la plancha" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-tallarin-pollo-crema" text="Tallarín c/ pollo + crema" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-tallarin-cau-cau" text="Tallarín c/ Cau Cau" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-pollo-olla-papas" text="Pollo a la olla c/ papas" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-cau-cau-arroz" text="Cau Cau c/ Arroz" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-chicharron-pescado-yucas" text="Chicharrón de pescado c/ yucas" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-chicharron-pollo-papas" text="Chicharrón de pollo c/ papas s." class="menu-opcion" />
+                    <ui:Button name="menu-segundo-estofado-pollo" text="Estofado de Pollo" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-estofado-pavita" text="Estofado de Pavita" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-pollo-frito-papas" text="Pollo Frito c/ Papas Doradas" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-churrasco-papas" text="Churrasco c/ Papas Sancochadas" class="menu-opcion" />
+                    <ui:Button name="menu-segundo-pechuga-plancha-papas" text="Pechuga a la plancha c/ papas s." class="menu-opcion" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+
+            <ui:VisualElement class="menu-resumen">
+                <ui:Label name="menu-resumen" text="Selecciona una entrada para continuar" class="menu-resumen-texto" />
+                <ui:Label name="menu-refresco" text="Incluye refresco del día (Vaso)" class="menu-refresco-badge" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="modal-footer">
+                <ui:VisualElement class="ticket-botones">
+                    <ui:Button name="btn-menu-volver-paso" text="Atrás" class="boton-tactil boton-claro is-hidden" />
+                    <ui:Button name="btn-menu-siguiente" text="Elegir segundo" class="boton-tactil boton-azul" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
