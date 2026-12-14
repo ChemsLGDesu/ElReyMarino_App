@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0974bc980eef1b14c8ac7e551b2dc68b, type: 3}
+  m_Name: combo-marino-2
+  m_EditorClassIdentifier: Assembly-CSharp::ReyMarino.Models.CartaItemSO
+  _id: combo-marino-2
+  _nombre: "Combo Marino 2: Ceviche Mixto + Arroz c/ Mariscos + Chilcano + Media
+    Jarra de Maracuy\xE1"
+  _categoria: 3
+  _precio: 25
+  _disponible: 1
+  _orden: 16
