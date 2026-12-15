@@ -59,6 +59,101 @@ namespace ReyMarino.Models
             return entrada.esEspecial ? precioEspecial : precioBase;
         }
 
+        /// <summary>Si faltan opciones base o ninguna está activa, las agrega/activa para que Armar Menú nunca salga vacío al probar.</summary>
+        public void AsegurarOpcionesActivas()
+        {
+            AsegurarLista(entradas, ObtenerEntradasBase(), TipoOpcionMenu.Entrada);
+            AsegurarLista(segundos, ObtenerSegundosBase(), TipoOpcionMenu.Segundo);
+        }
+
+        private static void AsegurarLista(List<OpcionMenuData> lista, OpcionMenuData[] baseOpciones, TipoOpcionMenu tipo)
+        {
+            if (lista == null)
+            {
+                return;
+            }
+
+            bool algunaActiva = false;
+
+            for (int i = 0; i < lista.Count; i++)
+            {
+                if (lista[i] != null && lista[i].activo)
+                {
+                    algunaActiva = true;
+                    break;
+                }
+            }
+
+            for (int i = 0; i < baseOpciones.Length; i++)
+            {
+                OpcionMenuData defecto = baseOpciones[i];
+                OpcionMenuData existente = BuscarPorId(lista, defecto.id);
+
+                if (existente == null)
+                {
+                    lista.Add(defecto.Clonar());
+                }
+                else if (!algunaActiva)
+                {
+                    existente.activo = true;
+                }
+            }
+
+            for (int i = 0; i < lista.Count; i++)
+            {
+                if (lista[i] != null)
+                {
+                    lista[i].tipo = tipo;
+                }
+            }
+        }
+
+        private static OpcionMenuData BuscarPorId(List<OpcionMenuData> lista, string id)
+        {
+            for (int i = 0; i < lista.Count; i++)
+            {
+                if (lista[i] != null && lista[i].id == id)
+                {
+                    return lista[i];
+                }
+            }
+
+            return null;
+        }
+
+        private static OpcionMenuData[] ObtenerEntradasBase()
+        {
+            return new[]
+            {
+                new OpcionMenuData { id = "entrada-chupe-pescado", nombre = "Chupe de pescado", tipo = TipoOpcionMenu.Entrada, activo = true, orden = 1 },
+                new OpcionMenuData { id = "entrada-ensalada-palta", nombre = "Ensalada de Palta", tipo = TipoOpcionMenu.Entrada, activo = true, orden = 2 },
+                new OpcionMenuData { id = "entrada-crema", nombre = "Crema", tipo = TipoOpcionMenu.Entrada, activo = true, orden = 3 },
+                new OpcionMenuData { id = "entrada-ceviche", nombre = "Ceviche (Entrada)", tipo = TipoOpcionMenu.Entrada, esEspecial = true, activo = true, orden = 4 }
+            };
+        }
+
+        private static OpcionMenuData[] ObtenerSegundosBase()
+        {
+            return new[]
+            {
+                new OpcionMenuData { id = "lentejas-chicharron-pollo", nombre = "Lentejas c/ Chicharrón d/ Pollo", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 1 },
+                new OpcionMenuData { id = "lentejas-chicharron-pescado", nombre = "Lentejas c/ Chicharrón d/ Pescado", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 2 },
+                new OpcionMenuData { id = "lentejas-pollo-olla", nombre = "Lentejas c/ Pollo a la olla", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 3 },
+                new OpcionMenuData { id = "lentejas-pechuga-plancha", nombre = "Lentejas c/ Pechuga a la plancha", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 4 },
+                new OpcionMenuData { id = "tallarin-pollo-crema", nombre = "Tallarín c/ pollo + crema", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 5 },
+                new OpcionMenuData { id = "tallarin-cau-cau", nombre = "Tallarín c/ Cau Cau", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 6 },
+                new OpcionMenuData { id = "pollo-olla-papas", nombre = "Pollo a la olla c/ papas", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 7 },
+                new OpcionMenuData { id = "cau-cau-arroz", nombre = "Cau Cau c/ Arroz", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 8 },
+                new OpcionMenuData { id = "chicharron-pescado-yucas", nombre = "Chicharrón de pescado c/ yucas", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 9 },
+                new OpcionMenuData { id = "chicharron-pollo-papas", nombre = "Chicharrón de pollo c/ papas s.", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 10 },
+                new OpcionMenuData { id = "estofado-pollo", nombre = "Estofado de Pollo", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 11 },
+                new OpcionMenuData { id = "estofado-pavita", nombre = "Estofado de Pavita", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 12 },
+                new OpcionMenuData { id = "pollo-frito-papas", nombre = "Pollo Frito c/ Papas Doradas", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 13 },
+                new OpcionMenuData { id = "churrasco-papas", nombre = "Churrasco c/ Papas Sancochadas", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 14 },
+                new OpcionMenuData { id = "pechuga-plancha-papas", nombre = "Pechuga a la plancha c/ papas s.", tipo = TipoOpcionMenu.Segundo, activo = true, orden = 15 }
+            };
+        }
+
         public void Sanear()
         {
             SanearLista(ref entradas, TipoOpcionMenu.Entrada);

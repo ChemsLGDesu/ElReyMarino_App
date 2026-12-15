@@ -89,8 +89,11 @@ namespace ReyMarino.Controllers
             foreach (KeyValuePair<string, Toggle> par in _toggles)
             {
                 OpcionMenuData opcion = BuscarOpcion(par.Key);
-                par.Value.SetEnabled(opcion != null);
-                par.Value.SetValueWithoutNotify(opcion != null && opcion.activo);
+                par.Value.pickingMode = PickingMode.Position;
+                par.Value.SetEnabled(true);
+                bool activo = opcion != null && opcion.activo;
+                par.Value.SetValueWithoutNotify(activo);
+                par.Value.EnableInClassList("toggle-menu-activo", activo);
             }
 
             _sincronizando = false;
@@ -102,12 +105,12 @@ namespace ReyMarino.Controllers
 
             if (_precioBase != null)
             {
-                _precioBase.text = Moneda.Formatear(menu.precioBase);
+                _precioBase.text = "Normal: " + Moneda.Formatear(menu.precioBase);
             }
 
             if (_precioEspecial != null)
             {
-                _precioEspecial.text = Moneda.Formatear(menu.precioEspecial);
+                _precioEspecial.text = "Con Ceviche: " + Moneda.Formatear(menu.precioEspecial);
             }
 
             RefrescarEspeciales();
@@ -123,6 +126,9 @@ namespace ReyMarino.Controllers
             }
 
             _toggles[idOpcion] = toggle;
+            toggle.pickingMode = PickingMode.Position;
+            toggle.focusable = true;
+            toggle.SetEnabled(true);
             string id = idOpcion;
             toggle.RegisterValueChangedCallback(evt =>
             {
@@ -145,6 +151,11 @@ namespace ReyMarino.Controllers
             }
 
             opcion.activo = activo;
+            if (_toggles.TryGetValue(idOpcion, out Toggle toggle))
+            {
+                toggle.EnableInClassList("toggle-menu-activo", activo);
+            }
+
             _app.Guardar();
             _app.MostrarToast((activo ? "Activado: " : "Desactivado: ") + opcion.nombre);
         }
@@ -308,6 +319,16 @@ namespace ReyMarino.Controllers
 
         private void GuardarMenu()
         {
+            foreach (KeyValuePair<string, Toggle> par in _toggles)
+            {
+                OpcionMenuData opcion = BuscarOpcion(par.Key);
+
+                if (opcion != null)
+                {
+                    opcion.activo = par.Value.value;
+                }
+            }
+
             _app.Guardar();
             _app.MostrarToast("Menú del día guardado.");
         }

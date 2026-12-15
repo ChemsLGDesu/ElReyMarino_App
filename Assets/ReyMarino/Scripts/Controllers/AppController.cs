@@ -236,7 +236,7 @@ namespace ReyMarino.Controllers
             }
 
             _iniciado = true;
-            _raiz.RegisterCallback<PointerDownEvent>(AlTocarPantalla, TrickleDown.TrickleDown);
+            _bateria?.RegistrarEventos(_raiz);
 
             _almacenamiento = new StorageService();
             _catalogoServicio = new CatalogoService();
@@ -342,12 +342,14 @@ namespace ReyMarino.Controllers
             if (_datos.menuHoy != null && _datos.menuHoy.fecha == hoy)
             {
                 _datos.menuHoy.Sanear();
+                _datos.menuHoy.AsegurarOpcionesActivas();
                 return;
             }
 
             _datos.menuHoy = _catalogoServicio.CrearMenuInicial(_catalogo);
             _datos.menuHoy.fecha = hoy;
             _datos.menuHoy.Sanear();
+            _datos.menuHoy.AsegurarOpcionesActivas();
         }
 
         private void LimpiarOrdenesVacias(bool guardar)
@@ -417,14 +419,6 @@ namespace ReyMarino.Controllers
             if (_reloj != null)
             {
                 _reloj.text = DateTime.Now.ToString("HH:mm");
-            }
-        }
-
-        private void AlTocarPantalla(PointerDownEvent evt)
-        {
-            if (_bateria != null)
-            {
-                _bateria.NotificarInteraccion();
             }
         }
     }

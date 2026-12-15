@@ -30,6 +30,7 @@ namespace ReyMarino.Services
 
             var menu = new MenuHoyData();
             menu.Sanear();
+            menu.AsegurarOpcionesActivas();
             return menu;
         }
     }

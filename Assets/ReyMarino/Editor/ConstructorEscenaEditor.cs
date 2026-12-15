@@ -52,9 +52,12 @@ namespace ReyMarino.EditorTools
             documento.panelSettings = panelSettings;
             documento.visualTreeAsset = uxml;
             documento.sortingOrder = 0;
+            EditorUtility.SetDirty(documento);
 
             AppController controlador = app.AddComponent<AppController>();
             BatteryOptimizer bateria = app.AddComponent<BatteryOptimizer>();
+            EditorUtility.SetDirty(controlador);
+            EditorUtility.SetDirty(bateria);
 
             var serializado = new SerializedObject(controlador);
             SerializedProperty campoDocumento = serializado.FindProperty("_documento");
@@ -71,6 +74,7 @@ namespace ReyMarino.EditorTools
             }
 
             serializado.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(app);
 
             EditorSceneManager.MarkSceneDirty(escena);
             bool guardada = EditorSceneManager.SaveScene(escena, RutaEscena);

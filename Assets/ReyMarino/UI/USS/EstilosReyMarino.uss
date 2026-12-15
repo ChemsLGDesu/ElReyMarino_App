@@ -120,6 +120,17 @@
     color: #FFFFFF;
 }
 
+.boton-menu-rapido {
+    background-color: #F26419;
+    color: #FFFFFF;
+    border-width: 3px;
+    border-color: #1E293B;
+    font-size: 22px;
+    -unity-font-style: bold;
+    padding: 0 20px;
+    margin-left: 8px;
+}
+
 .boton-verde {
     background-color: #16A34A;
     color: #FFFFFF;
@@ -702,14 +713,14 @@
 }
 
 .mesa-nombre {
-    font-size: 25px;
+    font-size: 20px;
     -unity-font-style: bold;
     color: #1C3D86;
     white-space: normal;
 }
 
 .mesa-estado {
-    font-size: 16px;
+    font-size: 13px;
     letter-spacing: 1px;
     color: #16A34A;
     -unity-font-style: bold;
@@ -719,7 +730,7 @@
 }
 
 .mesa-detalle {
-    font-size: 18px;
+    font-size: 15px;
     color: #6B7280;
     margin-top: 4px;
     white-space: normal;
@@ -733,12 +744,12 @@
 }
 
 .mesa-minutos {
-    font-size: 17px;
+    font-size: 14px;
     color: #9CA3AF;
 }
 
 .mesa-subtotal {
-    font-size: 26px;
+    font-size: 22px;
     -unity-font-style: bold;
     color: #F26419;
 }
@@ -1141,7 +1152,7 @@
     margin-bottom: 9px;
     padding: 0 18px;
     font-size: 21px;
-    color: #2B2D42;
+    color: #1E293B;
     flex-direction: row;
     align-items: center;
 }
@@ -1151,12 +1162,22 @@
     background-color: #F4FCF6;
 }
 
+.toggle-menu-activo {
+    border-color: #5BC0BE;
+    background-color: #EAF9F8;
+}
+
+.toggle-menu-activo .unity-base-field__label {
+    color: #1E293B;
+    -unity-font-style: bold;
+}
+
 .toggle-menu .unity-base-field__label {
     flex-grow: 1;
     flex-shrink: 1;
     white-space: normal;
     font-size: 21px;
-    color: #2B2D42;
+    color: #1E293B;
 }
 
 .toggle-menu .unity-base-field__input {
@@ -1829,4 +1850,46 @@
 
 .dialogo-boton-ultimo {
     margin-right: 0;
+}
+
+/* ---------- Mejoras UI/UX: contraste Menú del Día y selección ---------- */
+#panel-config-raiz .panel-titulo {
+    color: #1E293B;
+}
+
+#panel-config-raiz .panel-subtitulo {
+    color: #1E293B;
+}
+
+#panel-config-raiz .config-seccion-titulo {
+    color: #1E293B;
+}
+
+#panel-config-raiz .texto-subtitulo {
+    color: #1E293B;
+}
+
+#panel-config-raiz .config-precio-label {
+    color: #1E293B;
+}
+
+#panel-config-raiz .config-precio-valor {
+    color: #1E293B;
+}
+
+#panel-config-raiz .config-precio-chip-destacado .config-precio-label {
+    color: #FFFFFF;
+}
+
+#panel-config-raiz .config-precio-chip-destacado .config-precio-valor {
+    color: #FFFFFF;
+}
+
+.ticket-linea-seleccionada {
+    background-color: #FFF3EB;
+    border-left-width: 6px;
+    border-left-color: #F26419;
+    border-radius: 12px;
+    padding-left: 8px;
+    padding-right: 8px;
 }

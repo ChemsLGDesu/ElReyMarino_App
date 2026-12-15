@@ -62,6 +62,7 @@
         </ui:ScrollView>
 
         <ui:VisualElement class="caja-footer">
+            <ui:Button name="btn-resetear-pruebas" text="Resetear Pruebas" class="boton-tactil boton-peligro" />
             <ui:Button name="btn-exportar-csv" text="Exportar CSV" class="boton-tactil boton-claro" />
             <ui:Button name="btn-cerrar-turno" text="Cerrar Turno" class="boton-tactil boton-coral" />
         </ui:VisualElement>

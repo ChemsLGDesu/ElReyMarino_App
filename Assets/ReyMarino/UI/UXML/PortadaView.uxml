@@ -43,7 +43,7 @@
             <ui:VisualElement name="btn-ver-carta" class="portada-accion portada-accion-secundaria" focusable="true">
                 <ui:Label text="02" class="portada-accion-numero" picking-mode="Ignore" />
                 <ui:VisualElement class="portada-accion-texto" picking-mode="Ignore">
-                    <ui:Label text="Ver Carta Digital" class="portada-accion-titulo" />
+                    <ui:Label text="Carta Digital Ceviche" class="portada-accion-titulo" />
                     <ui:Label text="Carta marina, combos y refrescos" class="portada-accion-sub" />
                 </ui:VisualElement>
                 <ui:Label text="›" class="portada-accion-flecha" picking-mode="Ignore" />
@@ -52,7 +52,7 @@
             <ui:VisualElement name="btn-configurar-menu" class="portada-accion portada-accion-coral" focusable="true">
                 <ui:Label text="03" class="portada-accion-numero" picking-mode="Ignore" />
                 <ui:VisualElement class="portada-accion-texto" picking-mode="Ignore">
-                    <ui:Label text="Configurar Menú del Día" class="portada-accion-titulo" />
+                    <ui:Label text="Menú del Día" class="portada-accion-titulo" />
                     <ui:Label text="Activa entradas y segundos para hoy" class="portada-accion-sub" />
                 </ui:VisualElement>
                 <ui:Label text="›" class="portada-accion-flecha" picking-mode="Ignore" />

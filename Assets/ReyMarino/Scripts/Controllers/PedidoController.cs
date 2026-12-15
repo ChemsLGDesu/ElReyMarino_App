@@ -44,6 +44,7 @@ namespace ReyMarino.Controllers
         private Button _btnMenuAtras;
 
         private OrdenData _orden;
+        private string _lineaSeleccionadaId;
         private OpcionMenuData _entradaElegida;
         private CategoriaCarta _categoriaActual = CategoriaCarta.Ceviches;
         private bool _ordenNueva;
@@ -102,6 +103,7 @@ namespace ReyMarino.Controllers
             }
 
             _orden = orden;
+            _lineaSeleccionadaId = null;
             _ordenNueva = nueva;
             _modoCarta = false;
             ActualizarModoCarta();
@@ -113,6 +115,7 @@ namespace ReyMarino.Controllers
         public void AbrirCartaDigital()
         {
             _orden = null;
+            _lineaSeleccionadaId = null;
             _ordenNueva = false;
             _modoCarta = true;
             ActualizarModoCarta();
@@ -134,6 +137,7 @@ namespace ReyMarino.Controllers
         public void SoltarSeleccion()
         {
             _orden = null;
+            _lineaSeleccionadaId = null;
             _ordenNueva = false;
             CerrarMenuRapido();
         }
@@ -141,6 +145,7 @@ namespace ReyMarino.Controllers
         public void LimpiarTrasCobro()
         {
             _orden = null;
+            _lineaSeleccionadaId = null;
             _ordenNueva = false;
             CerrarMenuRapido();
             RefrescarChips();
@@ -230,6 +235,11 @@ namespace ReyMarino.Controllers
                 _ticketVacio.EnableInClassList("is-hidden", !_orden.EstaVacia);
             }
 
+            if (LineaSeleccionada() == null)
+            {
+                _lineaSeleccionadaId = null;
+            }
+
             if (_ticketLineas == null)
             {
                 return;
@@ -282,9 +292,10 @@ namespace ReyMarino.Controllers
             VincularChip("Sin ají", "chip-sin-aji");
             VincularChip("Poco ají", "chip-poco-aji");
             VincularChip("Ají aparte", "chip-aji-aparte");
+            VincularChip("Con ají", "chip-con-aji");
+            VincularChip("Bien picante", "chip-bien-picante");
             VincularChip("Sin cebolla", "chip-sin-cebolla");
-            VincularChip("Bien cocido", "chip-bien-cocido");
-            VincularChip("Para llevar", "chip-para-llevar");
+            VincularChip(LineaPedidoData.ChipParaLlevar, "chip-para-llevar");
         }
 
         private void VincularChip(string texto, string nombre)
@@ -382,6 +393,7 @@ namespace ReyMarino.Controllers
                 return;
             }
 
+            bool esParaLlevar = _orden.tipoDestino == TipoDestino.ParaLlevar;
             LineaPedidoData existente = BuscarLineaCarta(item.Id);
 
             if (existente != null)
@@ -392,10 +404,12 @@ namespace ReyMarino.Controllers
                 {
                     existente.esNuevo = true;
                 }
+
+                _lineaSeleccionadaId = existente.id;
             }
             else
             {
-                _orden.lineas.Add(new LineaPedidoData
+                var linea = new LineaPedidoData
                 {
                     idReferencia = item.Id,
                     nombre = item.Nombre,
@@ -403,7 +417,15 @@ namespace ReyMarino.Controllers
                     cantidad = 1,
                     esNuevo = !_ordenNueva,
                     esMenuDelDia = false
-                });
+                };
+
+                if (esParaLlevar)
+                {
+                    linea.AgregarChip(LineaPedidoData.ChipParaLlevar);
+                }
+
+                _orden.lineas.Add(linea);
+                _lineaSeleccionadaId = linea.id;
             }
 
             _orden.MarcarActualizada();
@@ -459,24 +481,56 @@ namespace ReyMarino.Controllers
                 return;
             }
 
-            if (_orden.chips.Contains(chip))
+            LineaPedidoData linea = LineaSeleccionada();
+
+            if (linea == null)
             {
-                _orden.QuitarChip(chip);
-            }
-            else
-            {
-                _orden.AgregarChip(chip);
+                _app.MostrarToast("Toca una línea del ticket para aplicarle indicaciones.");
+                return;
             }
 
+            linea.AlternarChip(chip);
+            _orden.MarcarActualizada();
             _app.Guardar();
-            RefrescarChips();
+            RefrescarTicket();
+        }
+
+        private LineaPedidoData LineaSeleccionada()
+        {
+            if (_orden?.lineas == null || string.IsNullOrEmpty(_lineaSeleccionadaId))
+            {
+                return null;
+            }
+
+            for (int i = 0; i < _orden.lineas.Count; i++)
+            {
+                if (_orden.lineas[i] != null && _orden.lineas[i].id == _lineaSeleccionadaId)
+                {
+                    return _orden.lineas[i];
+                }
+            }
+
+            return null;
+        }
+
+        private void SeleccionarLinea(LineaPedidoData linea)
+        {
+            if (linea == null)
+            {
+                return;
+            }
+
+            _lineaSeleccionadaId = linea.id;
+            RefrescarTicket();
         }
 
         private void RefrescarChips()
         {
+            LineaPedidoData linea = LineaSeleccionada();
+
             foreach (KeyValuePair<string, Button> par in _chips)
             {
-                bool activo = _orden != null && _orden.chips.Contains(par.Key);
+                bool activo = linea != null && linea.TieneChip(par.Key);
                 AsistenteUI.Alternar(par.Value, "chip-activo", activo);
             }
         }
@@ -485,9 +539,17 @@ namespace ReyMarino.Controllers
         {
             var fila = new VisualElement();
             fila.AddToClassList("ticket-linea");
+            fila.focusable = true;
+
+            if (linea.id == _lineaSeleccionadaId)
+            {
+                fila.AddToClassList("ticket-linea-seleccionada");
+            }
 
             var info = new VisualElement();
             info.AddToClassList("ticket-linea-info");
+            LineaPedidoData referencia = linea;
+            info.RegisterCallback<ClickEvent>(_ => SeleccionarLinea(referencia));
 
             var titulo = new VisualElement();
             titulo.AddToClassList("ticket-linea-titulo");
@@ -522,12 +584,36 @@ namespace ReyMarino.Controllers
 
         private static string CrearDetalle(LineaPedidoData linea)
         {
+            var partes = new List<string>();
+
             if (linea.esMenuDelDia)
             {
-                return linea.entradaMenu + " + " + linea.segundoMenu;
+                partes.Add(linea.entradaMenu + " + " + linea.segundoMenu);
+            }
+            else if (!string.IsNullOrWhiteSpace(linea.nota))
+            {
+                partes.Add(linea.nota);
             }
 
-            return linea.nota ?? string.Empty;
+            if (linea.chips != null)
+            {
+                for (int i = 0; i < linea.chips.Count; i++)
+                {
+                    string chip = linea.chips[i];
+
+                    if (!string.IsNullOrWhiteSpace(chip) && chip != LineaPedidoData.ChipParaLlevar)
+                    {
+                        partes.Add(chip);
+                    }
+                }
+            }
+
+            if (linea.llevaDescartable)
+            {
+                partes.Add("Para llevar (+S/. 1.00 desc.)");
+            }
+
+            return string.Join(" · ", partes);
         }
 
         private void CambiarCantidad(LineaPedidoData linea, int delta)
@@ -584,6 +670,11 @@ namespace ReyMarino.Controllers
 
                     if (_orden.QuitarLinea(idLinea))
                     {
+                        if (_lineaSeleccionadaId == idLinea)
+                        {
+                            _lineaSeleccionadaId = null;
+                        }
+
                         _app.Guardar();
                         RefrescarTicket();
                     }
@@ -661,7 +752,7 @@ namespace ReyMarino.Controllers
             {
                 if (_destino != null)
                 {
-                    _destino.text = "Carta Digital";
+                    _destino.text = "Carta Ceviche";
                 }
 
                 if (_meta != null)
@@ -889,10 +980,12 @@ namespace ReyMarino.Controllers
                 {
                     existente.esNuevo = true;
                 }
+
+                _lineaSeleccionadaId = existente.id;
             }
             else
             {
-                _orden.lineas.Add(new LineaPedidoData
+                var lineaMenu = new LineaPedidoData
                 {
                     idReferencia = idReferencia,
                     nombre = "Menú del Día",
@@ -902,7 +995,15 @@ namespace ReyMarino.Controllers
                     esMenuDelDia = true,
                     entradaMenu = _entradaElegida.nombre,
                     segundoMenu = segundo.nombre
-                });
+                };
+
+                if (_orden.tipoDestino == TipoDestino.ParaLlevar)
+                {
+                    lineaMenu.AgregarChip(LineaPedidoData.ChipParaLlevar);
+                }
+
+                _orden.lineas.Add(lineaMenu);
+                _lineaSeleccionadaId = lineaMenu.id;
             }
 
             _orden.MarcarActualizada();

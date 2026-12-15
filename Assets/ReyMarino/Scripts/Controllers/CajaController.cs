@@ -90,6 +90,7 @@ namespace ReyMarino.Controllers
             AsistenteUI.Click(AsistenteUI.Buscar<Button>(_raiz, "btn-volver-caja"), () => _app.IrA(SeccionApp.Salon));
             AsistenteUI.Click(AsistenteUI.Buscar<Button>(_raiz, "btn-exportar-csv"), ExportarCsv);
             AsistenteUI.Click(AsistenteUI.Buscar<Button>(_raiz, "btn-cerrar-turno"), ConfirmarCierreTurno);
+            AsistenteUI.Click(AsistenteUI.Buscar<Button>(_raiz, "btn-resetear-pruebas"), ConfirmarReset);
 
             VincularPago(MedioPago.Efectivo, "btn-pago-efectivo");
             VincularPago(MedioPago.Yape, "btn-pago-yape");
@@ -398,6 +399,34 @@ namespace ReyMarino.Controllers
             DialogoConfirmacion.Mostrar(_app.Raiz, "Cerrar turno",
                 "Se archivarán " + caja.CantidadTickets + " tickets del turno. Las cuentas abiertas se mantienen.",
                 "Cerrar turno", "Cancelar", CerrarTurnoActual);
+        }
+
+        private void ConfirmarReset()
+        {
+            DialogoConfirmacion.Mostrar(_app.Raiz, "Resetear pruebas",
+                "¿Borrar ventas y mesas de prueba?", "Confirmar Reset", "Cancelar", EjecutarReset);
+        }
+
+        private void EjecutarReset()
+        {
+            _app.Datos.caja = new EstadoCajaDia();
+
+            if (_app.Datos.historialCajas != null)
+            {
+                _app.Datos.historialCajas.Clear();
+            }
+
+            if (_app.Datos.ordenes != null)
+            {
+                _app.Datos.ordenes.Clear();
+            }
+            _app.Datos.fechaTurno = FechaHora.FechaLocalHoy();
+            _app.Pedido.LimpiarTrasCobro();
+            _app.Mesas.CancelarMovimiento();
+            CerrarCobro();
+            _app.Guardar();
+            Refrescar();
+            _app.MostrarToast("Pruebas reseteadas · Total S/. 0.00");
         }
 
         private void CerrarTurnoActual()

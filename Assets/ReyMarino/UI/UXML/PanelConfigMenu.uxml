@@ -17,16 +17,16 @@
             <ui:VisualElement class="panel-contenido">
                 <ui:VisualElement class="config-precios">
                     <ui:VisualElement class="config-precio-chip">
-                        <ui:Label text="ENTRADA BASE" class="config-precio-label" />
-                        <ui:Label name="config-precio-base" text="S/. 10.00" class="config-precio-valor" />
+                        <ui:Label text="MENÚ DEL DÍA" class="config-precio-label" />
+                        <ui:Label name="config-precio-base" text="Normal: S/. 10.00" class="config-precio-valor" />
                     </ui:VisualElement>
                     <ui:VisualElement class="config-precio-chip config-precio-chip-destacado">
-                        <ui:Label text="ENTRADA CEVICHE" class="config-precio-label" />
-                        <ui:Label name="config-precio-especial" text="S/. 12.00" class="config-precio-valor" />
+                        <ui:Label text="ENTRADA ESPECIAL" class="config-precio-label" />
+                        <ui:Label name="config-precio-especial" text="Con Ceviche: S/. 12.00" class="config-precio-valor" />
                     </ui:VisualElement>
                     <ui:VisualElement class="config-precio-chip">
-                        <ui:Label text="REFRESCO" class="config-precio-label" />
-                        <ui:Label text="Incluido" class="config-precio-valor" />
+                        <ui:Label text="BEBIDA" class="config-precio-label" />
+                        <ui:Label text="Refresco: Incluido" class="config-precio-valor" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 

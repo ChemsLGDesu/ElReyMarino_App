@@ -10,7 +10,7 @@
             </ui:VisualElement>
             <ui:VisualElement class="panel-acciones">
                 <ui:Button name="btn-pedir-desde-carta" text="Pedir en Mesa" class="boton-tactil boton-verde is-hidden" />
-                <ui:Button name="btn-menu-rapido" text="MENÚ S/ 10" class="boton-tactil boton-coral" />
+                <ui:Button name="btn-menu-rapido" text="🍽️ + MENÚ S/ 10 · S/ 12" class="boton-tactil boton-coral boton-menu-rapido" />
                 <ui:Button name="btn-mover-mesa" text="Mover" class="boton-tactil boton-claro" />
             </ui:VisualElement>
         </ui:VisualElement>
@@ -64,9 +64,10 @@
                     <ui:Button name="chip-sin-aji" text="Sin ají" class="chip" />
                     <ui:Button name="chip-poco-aji" text="Poco ají" class="chip" />
                     <ui:Button name="chip-aji-aparte" text="Ají aparte" class="chip" />
+                    <ui:Button name="chip-con-aji" text="Con ají" class="chip" />
+                    <ui:Button name="chip-bien-picante" text="Bien picante" class="chip" />
                     <ui:Button name="chip-sin-cebolla" text="Sin cebolla" class="chip" />
-                    <ui:Button name="chip-bien-cocido" text="Bien cocido" class="chip" />
-                    <ui:Button name="chip-para-llevar" text="Para llevar" class="chip" />
+                    <ui:Button name="chip-para-llevar" text="Para llevar (+S/ 1)" class="chip" />
                 </ui:VisualElement>
             </ui:ScrollView>
 

@@ -228,6 +228,14 @@ namespace ReyMarino.Models
             {
                 actualizadaUtc = creadaUtc;
             }
+
+            for (int i = 0; i < lineas.Count; i++)
+            {
+                if (lineas[i] != null)
+                {
+                    lineas[i].Sanear();
+                }
+            }
         }
     }
 }
